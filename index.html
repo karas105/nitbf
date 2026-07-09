@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Little Surprise</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",sans-serif;
+}
+
+body{
+    min-height:100vh;
+    overflow:hidden;
+    background:#02030a;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+
+.stars{
+    position:absolute;
+    inset:0;
+    background:
+    radial-gradient(circle,white 1px,transparent 2px);
+    background-size:70px 70px;
+    opacity:.35;
+    animation:moveStars 25s linear infinite;
+}
+
+
+
+.box{
+    width:100%;
+    max-width:450px;
+    padding:25px;
+    text-align:center;
+    position:relative;
+    z-index:2;
+    animation:intro 1.5s ease;
+}
+
+
+
+.skull{
+    font-size:90px;
+    animation:floating 3s infinite;
+    filter:drop-shadow(0 0 20px red);
+}
+
+
+
+h1{
+    font-size:30px;
+    color:#ff3333;
+    margin:20px 0;
+    text-shadow:0 0 20px red;
+}
+
+
+
+.text{
+    font-size:18px;
+    line-height:1.7;
+    color:#ddd;
+    margin-bottom:30px;
+}
+
+
+
+button{
+
+    width:90%;
+    max-width:280px;
+
+    padding:15px;
+
+    margin:8px;
+
+    border:0;
+
+    border-radius:30px;
+
+    font-size:17px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+
+
+button:active{
+    transform:scale(.95);
+}
+
+
+
+.dismiss{
+
+    background:#222;
+    color:white;
+
+}
+
+
+
+.show{
+
+    background:#ff1744;
+    color:white;
+
+    box-shadow:0 0 25px #ff1744;
+
+}
+
+
+
+
+.hidden{
+    display:none;
+}
+
+
+
+
+.moon{
+
+    width:200px;
+    height:200px;
+
+    margin:0 auto 25px;
+
+    background:
+    url("https://upload.wikimedia.org/wikipedia/commons/e/e1/FullMoon2010.jpg");
+
+    background-size:cover;
+
+    border-radius:50%;
+
+    box-shadow:
+    0 0 35px white,
+    0 0 80px #aaa;
+
+    animation:moon 4s infinite alternate;
+
+}
+
+
+
+.emojis{
+
+    font-size:35px;
+
+    margin:20px 0;
+
+    animation:floating 3s infinite;
+
+}
+
+
+
+.title{
+
+    font-size:34px;
+
+    text-shadow:
+    0 0 15px cyan,
+    0 0 40px cyan;
+
+    margin-bottom:20px;
+
+}
+
+
+
+.message{
+
+    font-size:17px;
+
+    line-height:1.8;
+
+    color:#ddd;
+
+}
+
+
+
+.signature{
+
+    margin-top:25px;
+
+    font-size:25px;
+
+    color:white;
+
+    text-shadow:0 0 15px cyan;
+
+}
+
+
+
+
+
+@keyframes intro{
+
+from{
+opacity:0;
+transform:scale(.6);
+}
+
+to{
+opacity:1;
+transform:scale(1);
+}
+
+}
+
+
+
+@keyframes floating{
+
+50%{
+transform:translateY(-15px);
+}
+
+}
+
+
+
+@keyframes moon{
+
+from{
+transform:scale(1);
+}
+
+to{
+transform:scale(1.08);
+}
+
+}
+
+
+
+@keyframes moveStars{
+
+from{
+transform:translateY(0);
+}
+
+to{
+transform:translateY(-150px);
+}
+
+}
+
+
+
+@media(max-width:350px){
+
+.skull{
+font-size:75px;
+}
+
+h1{
+font-size:25px;
+}
+
+.title{
+font-size:28px;
+}
+
+.message{
+font-size:15px;
+}
+
+.moon{
+width:160px;
+height:160px;
+}
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="stars"></div>
+
+
+
+<div class="box" id="alert">
+
+
+<div class="skull">
+💀
+</div>
+
+
+<h1>
+Your System Already Hacked
+</h1>
+
+
+<div class="text">
+
+Your identity has been captured...<br>
+A little surprise is waiting for you ✨
+
+</div>
+
+
+
+<button class="dismiss" onclick="dismiss()">
+Dismiss
+</button>
+
+
+<button class="show" onclick="show()">
+Show Image
+</button>
+
+
+</div>
+
+
+
+
+
+<div class="box hidden" id="surprise">
+
+
+<div class="moon"></div>
+
+
+<div class="emojis">
+🌙 ✨ 🤍 💫
+</div>
+
+
+
+<div class="title">
+It's you Nour ✨
+</div>
+
+
+
+<div class="message">
+
+Hey Nour,<br><br>
+
+I made this little surprise just for fun.<br><br>
+
+You are a great friend, and I hope you always stay happy,
+keep smiling, and enjoy every moment.<br><br>
+
+Never change, and keep being the amazing person you are.
+
+</div>
+
+
+
+<div class="signature">
+
+— Karas
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<script>
+
+
+function show(){
+
+document.getElementById("alert").classList.add("hidden");
+
+document.getElementById("surprise").classList.remove("hidden");
+
+}
+
+
+
+function dismiss(){
+
+let btn=document.querySelector(".dismiss");
+
+btn.innerHTML="Not an option ✨";
+
+
+setTimeout(show,1500);
+
+}
+
+
+</script>
+
+
+</body>
+</html>
